@@ -1,9 +1,9 @@
 # GTA V Web Port — hosted (Render) deployment
 
-This is the **server** half of the GTA V WebAssembly/WebGPU web port, packaged to
+This is the **server** half of the GTA Iron Key Syndicate Remake WebAssembly/WebGPU web port, packaged to
 run as a normal web service on [Render](https://render.com) (or any Node host).
 
-It does **not** store the game. The full game bundle is ~20 GB, which is far too
+It does **not** store the game. The full Iron Key game bundle is ~20 GB, which is far too
 large for GitHub or a Render container. Instead this service:
 
 1. Serves the game's web page and engine files (`index.html`, `loader.js`,
