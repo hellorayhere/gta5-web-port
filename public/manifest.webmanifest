@@ -1,7 +1,7 @@
 {
-  "name": "Grand Theft Auto",
-  "short_name": "Grand Theft Auto",
-  "description": "Play Grand Theft Auto V in your browser, or install it as a desktop app. Powered by WebAssembly and WebGPU.",
+  "name": "Iron Key Remake",
+  "short_name": "Iron Key Remake",
+  "description": "Play Iron Key Remake in your browser, or install it as a desktop app. Powered by WebAssembly and WebGPU.",
   "start_url": "/play",
   "scope": "/",
   "display": "standalone",

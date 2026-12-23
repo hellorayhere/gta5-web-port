@@ -1,14 +1,14 @@
-# GTA V Web Port — hosted (Render) deployment
+# Iron Key Remake — hosted (Render) deployment
 
-This is the **server** half of the GTA V WebAssembly/WebGPU web port, packaged to
+This is the **server** half of the Iron Key Remake WebAssembly/WebGPU web port, packaged to
 run as a normal web service on [Render](https://render.com) (or any Node host).
 
-It does **not** store the game. The full game bundle is ~20 GB, which is far too
+It does **not** store the game. The full Iron Key game bundle is ~20 GB, which is far too
 large for GitHub or a Render container. Instead this service:
 
 1. Serves the game's web page and engine files (`index.html`, `loader.js`,
    `game.wasm`, shaders, title art, …) by **streaming them on demand** out of the
-   20 GB `playgta5-offline.zip` on archive.org using HTTP range requests.
+   20 GB `iron-key-remake-offline.zip` on archive.org using HTTP range requests.
 2. Streams the game's `data/` assets the same way.
 3. Adds the **COOP / COEP / CORP** headers the engine needs for
    `SharedArrayBuffer` (multi-threaded WebAssembly).
@@ -58,8 +58,8 @@ WebAssembly **memory64**, which needs a recent Chromium).
 | Var | Default | Meaning |
 |-----|---------|---------|
 | `PORT` | `10000` | Listen port (Render sets this) |
-| `GTA5_CACHE_LIMIT` | `268435456` (256 MB) | Decompressed-cache ceiling |
-| `GTA5_CACHE_DIR` | `$TMPDIR/gta5-cache` | Where the cache lives |
+| `IRON_KEY_CACHE_LIMIT` | `268435456` (256 MB) | Decompressed-cache ceiling |
+| `IRON_KEY_CACHE_DIR` | `$TMPDIR/iron-key-cache` | Where the cache lives |
 
 ## Notes & limits
 

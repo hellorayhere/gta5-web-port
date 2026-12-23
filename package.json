@@ -1,8 +1,8 @@
 {
-  "name": "gta5-web-port-host",
+  "name": "iron-key-remake-host",
   "version": "1.0.0",
   "private": true,
-  "description": "Hosted streaming server for the GTA V WebAssembly/WebGPU web port (streams the 20 GB bundle from archive.org on demand).",
+  "description": "Hosted streaming server for the Iron Key Remake WebAssembly/WebGPU web port (streams the 20 GB bundle from archive.org on demand).",
   "main": "app.js",
   "engines": {
     "node": ">=20"

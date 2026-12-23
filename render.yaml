@@ -1,4 +1,4 @@
-# Render Blueprint for the GTA V web port host.
+# Render Blueprint for the Iron Key Remake web port host.
 # Deploy with: Render Dashboard -> New -> Blueprint -> point at this repo.
 services:
   - type: web
@@ -9,9 +9,9 @@ services:
     startCommand: npm start
     healthCheckPath: /__status
     envVars:
-      - key: GTA5_CACHE_LIMIT
+      - key: IRON_KEY_CACHE_LIMIT
         value: "268435456"
       - key: NODE_VERSION
         value: "20"
-      - key: GTA5_DOWNLOAD_URL
-        value: "https://github.com/hellorayhere/gta5-web-port/releases/download/electron-v1/Grand-Theft-Auto-Setup.exe"
+      - key: IRON_KEY_DOWNLOAD_URL
+        value: "https://github.com/hellorayhere/iron-key-remake/releases/download/electron-v1/Iron-Key-Remake-Setup.exe"
