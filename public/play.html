@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#8dc63f">
-<title>Grand Theft Auto</title>
+<title>Iron Key Remake</title>
 <style>
 	html, body { margin: 0; height: 100%; background: #000; color: #ccc; font: 12px monospace; overflow: hidden; }
 	#canvas { display: block; position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; background: #000; }
@@ -101,11 +101,11 @@ const postLog = (text) => { if (remoteLog) fetch('/log', { method: 'POST', body:
 	};
 }
 // ---- title screen: the game's own loading screen, LOADINGSCREEN_STARTUP (scaleform_frontend.rpf), redone in HTML ----------------------------------------
-// Ported from its ActionScript (com.rockstargames.gtav.loadingScreens.LOADINGSCREEN_STARTUP, decompiled with JPEXS FFDec) as it plays while the game loads
+// Ported from its loading-screen ActionScript implementation as it plays while the game loads
 // (CTX_GAMELOAD). On the 1280x720 stage (scaled to the window, black outside 16:9): the built-in beach screen and the 17 loadingscreen<N> art screens in one of
 // the movie's six random orders; each is a background panel tilted in 3D (Scaleform's camera: 55 degree field of view around the stage centre, pivot at the
 // layer's top-left; Scaleform's +Z points away from the viewer, CSS's towards it, hence the negated angles) and foreground cut-outs. Every 14 s the next screen
-// slides in (0.85 s, cubic in-out, from alternating sides) and the old one out; a screen's layers tween linearly to their end values over 42 s. The GTA V logo
+// slides in (0.85 s, cubic in-out, from alternating sides) and the old one out; a screen's layers tween linearly to their end values over 42 s. The Iron Key Remake logo
 // sits bottom left and the instructional button bar bottom right at the boot-time safe zone (7.5 %, CHudTools::GetFakeLoadingScreenSafeZone).
 // Art, logo, spinner and the font ($Font2 = Chalet London 1960) are the game's (phase3/make_title.py, served at /b/8b0b5899ed/title/).
 let stopTitle = () => {};
@@ -213,21 +213,21 @@ let stopTitle = () => {};
 // ---- start choice: Story Mode / Sandbox Mode, and Sandbox Mode's map, in the title screen's button bar ---------------------------------------------------------
 // The game's own loading-time choice (CLoadingScreens::RefreshButtonLayout: "Loading Story Mode" with a spinner, "Online" as a button) with Sandbox Mode in the
 // Online slot. Buttons are laid out like updateButtonLayout: the spinner item rightmost; on PC the icons are key caps (a click works too). Enter = Story Mode;
-// Space = Sandbox Mode, which asks for the map: 5 = the GTA V map, 6 = "GTA VI Map" (the env_test level), Backspace = back. The choice goes into the engine's
+// Space = Sandbox Mode, which asks for the map: 5 = the Iron Key Remake map, 6 = "Iron Key Alternate Map" (the env_test level), Backspace = back. The choice goes into the engine's
 // input block (WasmInputBlock.startMode, wasm/platform/input/browser_input_wasm.cpp): 1 = Story Mode (the release startup: a new game from the Prologue),
-// 2 = Sandbox Mode on the GTA V map (free roam at a random spot with every weapon), 3 = Sandbox Mode on env_test. It can change until the engine takes it
+// 2 = Sandbox Mode on the Iron Key Remake map (free roam at a random spot with every weapon), 3 = Sandbox Mode on env_test. It can change until the engine takes it
 // (where it reads -level, about 62 % into the load; it waits there if nothing was chosen, and the page then pulses the key caps); after that only the chosen
 // item stays. ?mode=story|sandbox chooses up front (with &map=env_test for Sandbox Mode on env_test).
 let startMode = q.get('mode') === 'story' ? 1 : q.get('mode') === 'sandbox' ? (q.get('map') === 'env_test' ? 3 : 2) : 0;
 let startModeWord = null, startCommitted = false, pickingMap = false, waitingChoice = false;		// waitingChoice: the engine waits for the choice
 const ACTS = {		// button: text, key cap, key codes
 	back: ['Back', 'Backspace', ['Backspace']],
-	map5: ['GTA V Map', '5', ['Digit5', 'Numpad5']],
-	map6: ['GTA VI Map', '6', ['Digit6', 'Numpad6']],
+	map5: ['Iron Key Remake Map', '5', ['Digit5', 'Numpad5']],
+	map6: ['Iron Key Alternate Map', '6', ['Digit6', 'Numpad6']],
 	sandbox: ['Sandbox Mode', 'Space', ['Space']],
 	story: ['Story Mode', 'Enter', ['Enter', 'NumpadEnter']],
 };
-const LOADING = { 1: 'Loading Story Mode', 2: 'Loading Sandbox Mode: GTA V Map', 3: 'Loading Sandbox Mode: GTA VI Map' };
+const LOADING = { 1: 'Loading Story Mode', 2: 'Loading Sandbox Mode: Iron Key Remake Map', 3: 'Loading Sandbox Mode: Iron Key Alternate Map' };
 const modesEl = document.getElementById('modes'), modeButtons = [...modesEl.querySelectorAll('button')];
 const isMode = (act) => act === 'story' || act === 'sandbox';
 const showModes = () => {
@@ -278,7 +278,7 @@ showModes();
 	// Resume the bar where it left off: the desktop app keeps loading in the tray, and
 	// this also covers a full restart, so the progress bar never jumps back to 0.
 	let lastSaved = 0;
-	try { const saved = parseFloat(localStorage.getItem('gta-load-pct') || '0'); if (saved > 0 && saved < 100) { shown = target = saved; } } catch { /* ignore */ }
+	try { const saved = parseFloat(localStorage.getItem('iron-key-load-pct') || '0'); if (saved > 0 && saved < 100) { shown = target = saved; } } catch { /* ignore */ }
 	let dataBytes = 0, worldBase = -1;
 	const samples = [];
 	let lastLine = '';
@@ -332,14 +332,14 @@ showModes();
 		const cap = ready ? 100 : Math.min(99, target + 6);
 		const goal = ready ? 100 : (shown < target ? target : cap);
 		shown += (goal - shown) * (goal === target || ready ? 0.12 : 0.004);
-		if (now - lastSaved > 1000) { lastSaved = now; try { localStorage.setItem('gta-load-pct', shown.toFixed(1)); } catch { /* ignore */ } }
+		if (now - lastSaved > 1000) { lastSaved = now; try { localStorage.setItem('iron-key-load-pct', shown.toFixed(1)); } catch { /* ignore */ } }
 		if (dirty) {		// the newest line only
 			dirty = false;
 			consoleEl.textContent = lastLine;
 		}
 		fill.style.width = shown.toFixed(1) + '%';
 		pct.textContent = Math.round(shown) + '%';
-		if (ready && shown > 99.5) { loading.classList.add('done'); setTimeout(() => { loading.remove(); stopTitle(); }, 1000); loadingGone = true; clearInterval(progressTimer); try { localStorage.removeItem('gta-load-pct'); } catch { /* ignore */ } }		// once: the page does no loading-screen work during play
+		if (ready && shown > 99.5) { loading.classList.add('done'); setTimeout(() => { loading.remove(); stopTitle(); }, 1000); loadingGone = true; clearInterval(progressTimer); try { localStorage.removeItem('iron-key-load-pct'); } catch { /* ignore */ } }		// once: the page does no loading-screen work during play
 	}, 50);
 }
 const hud = document.getElementById('hud');

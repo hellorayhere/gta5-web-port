@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grand Theft Auto V — Web Port</title>
-<meta name="description" content="Play Grand Theft Auto V in your browser, or download the desktop app for Windows. Powered by WebAssembly and WebGPU.">
+<title>Iron Key Remake — Web Port</title>
+<meta name="description" content="Play Iron Key Remake in your browser, or download the desktop app for Windows. Powered by WebAssembly and WebGPU.">
 <link rel="icon" type="image/png" href="/assets/logo.png">
 <link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -23,7 +23,7 @@
   </header>
 
   <main class="hero">
-    <img class="logo" src="/assets/logo.png" alt="Grand Theft Auto V" width="512" height="512">
+    <img class="logo" src="/assets/logo.png" alt="Iron Key Remake" width="512" height="512">
     <p class="tagline">
       The full RAGE engine, compiled to WebAssembly and running on WebGPU.
       Play it right here in your browser — or take it with you.
@@ -46,7 +46,7 @@
     </div>
     <div class="card">
       <h3>Desktop App</h3>
-      <p>The <strong>Grand Theft Auto</strong> desktop app bundles the full engine build and runs it in its own window — no browser needed. Download the installer, run it, then launch <strong>Grand Theft Auto</strong> from the Start Menu or desktop shortcut. Like the browser build, it streams the game data on demand, so the download stays small (~120 MB).</p>
+      <p>The <strong>Iron Key Remake</strong> desktop app bundles the full engine build and runs it in its own window — no browser needed. Download the installer, run it, then launch <strong>Iron Key Remake</strong> from the Start Menu or desktop shortcut. Like the browser build, it streams the game data on demand, so the download stays small (~120 MB).</p>
     </div>
     <div class="card">
       <h3>Requirements</h3>
@@ -66,7 +66,7 @@
       <article class="detail">
         <h3>Getting Started</h3>
         <ol>
-          <li>Open the browser build, or download and run the <strong>Grand Theft Auto</strong> Windows installer, then launch the app.</li>
+          <li>Open the browser build, or download and run the <strong>Iron Key Remake</strong> Windows installer, then launch the app.</li>
           <li>Wait while the engine streams its assets. The first run pulls the most data; later runs reuse what is already cached on your machine.</li>
           <li>At the title screen, choose Story Mode or Sandbox Mode, then pick a map when asked.</li>
           <li>Click the game once to capture the mouse and start playing.</li>
@@ -119,19 +119,17 @@
     <p>
       This port exists thanks to <strong>shadany7824</strong>, who built and published the original project.
       The source and the full write-up live at
-      <a href="https://github.com/shadany7824/playgta5" target="_blank" rel="noopener">github.com/shadany7824/playgta5</a>.
+      <a href="https://github.com/shadany7824/iron-key-remake" target="_blank" rel="noopener">github.com/shadany7824/iron-key-remake</a>.
     </p>
     <p>
-      This site is a fan-made WebAssembly port. It is not affiliated with or endorsed by Rockstar Games or
-      Take-Two Interactive. “Grand Theft Auto” and all related marks are trademarks of their respective owners.
+      This site is an independent fan-made remake. It is not affiliated with or endorsed by any external game publisher.
       Game assets are streamed from the public archive.
     </p>
   </section>
 
   <footer class="footer">
     <p>
-      Fan-made WebAssembly port. Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.<br>
-      “Grand Theft Auto” and all related marks are trademarks of their respective owners. Assets are streamed from the public archive.
+      Independent fan-made remake. Assets are streamed from the public archive.
     </p>
   </footer>
 
@@ -145,7 +143,7 @@
       </p>
       <p>
         Find the source and the full project here:<br>
-        <a class="popup-link" href="https://github.com/shadany7824/playgta5" target="_blank" rel="noopener">github.com/shadany7824/playgta5</a>
+        <a class="popup-link" href="https://github.com/shadany7824/iron-key-remake" target="_blank" rel="noopener">github.com/shadany7824/iron-key-remake</a>
       </p>
       <button class="popup-close" id="shoutout-close" disabled>Close (10)</button>
     </div>
@@ -170,7 +168,7 @@
     (function () {
       var el = document.getElementById('shoutout');
       if (!el) return;
-      var KEY = 'gta5-shoutout-seen';
+      var KEY = 'iron-key-shoutout-seen';
       var seen = false;
       try { seen = !!localStorage.getItem(KEY); } catch (e) {}
       if (seen) return;

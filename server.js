@@ -1,15 +1,15 @@
 'use strict';
 
 /*
- * server.js — self-contained streaming game server for the GTA V web port.
+ * server.js — self-contained streaming game server for the Iron Key Remake web port.
  *
  * It serves the game to the Electron renderer (or any browser) from one of two
  * sources:
  *
- *   remote  (default)  stream members out of the 20 GB playgta5-offline.zip on
+ *   remote  (default)  stream members out of the 20 GB iron-key-remake-offline.zip on
  *                      archive.org using HTTP range requests — nothing large is
  *                      ever stored locally.
- *   local              serve a local extracted mirror/playgta5.com/ directory
+ *   local              serve a local extracted mirror/iron-key-remake.com/ directory
  *                      (fully offline, fastest).
  *
  * It also reproduces the two things the engine needs from the original
@@ -31,8 +31,8 @@ const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
 const { once } = require('events');
 
-const UA = 'playgta5-desktop/1.0';
-const PREFIX = 'playgta5-offline/mirror/playgta5.com/';
+const UA = 'iron-key-remake-desktop/1.0';
+const PREFIX = 'iron-key-remake-offline/mirror/iron-key-remake.com/';
 const FULL_CACHE_MAX = 64 * 1024 * 1024; // members <= this are cached whole
 const READ_CHUNK = 8 * 1024 * 1024; // compressed read granularity
 
@@ -119,7 +119,7 @@ class GameServer {
   /**
    * @param {object} opts
    * @param {object} [opts.index]      parsed zip_index.json (remote mode)
-   * @param {string} [opts.mirrorDir]  local mirror/playgta5.com dir (local mode)
+   * @param {string} [opts.mirrorDir]  local mirror/iron-key-remake.com dir (local mode)
    * @param {string} [opts.cacheDir]   where decompressed members are cached
    * @param {number} [opts.cacheLimit] decompressed cache ceiling in bytes
    */
@@ -131,8 +131,8 @@ class GameServer {
     this.publicDir = opts.publicDir ? path.resolve(opts.publicDir) : null;
     this.downloadUrl =
       opts.downloadUrl ||
-      process.env.GTA5_DOWNLOAD_URL ||
-      'https://github.com/hellorayhere/gta5-web-port/releases/download/electron-v1/Grand-Theft-Auto-Setup.exe';
+      process.env.IRON_KEY_DOWNLOAD_URL ||
+      'https://github.com/hellorayhere/iron-key-remake/releases/download/electron-v1/Iron-Key-Remake-Setup.exe';
     this.stats = { requests: 0, archive_bytes: 0, cache_hits: 0, cache_misses: 0 };
 
     this._resolvedUrl = null;
